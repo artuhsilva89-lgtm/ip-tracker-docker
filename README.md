@@ -25,5 +25,5 @@ docker-compose up -d --build
 | pgAdmin | http://localhost:4000 |
 
 ## Arquitetura
-Três containers na mesma rede Docker (`ip-rede`). O Django acessa o banco pelo
+Três containers na mesma rede Docker (`ip_rede`). O Django acessa o banco pelo
 nome do serviço (`ip_db`), e os dados persistem em um volume.
