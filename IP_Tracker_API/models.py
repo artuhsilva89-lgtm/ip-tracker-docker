@@ -1,5 +1,6 @@
 from django.db import models
 
+
 class IP_Tracker(models.Model):
     
     STATUS_CHOICES = (
@@ -9,8 +10,8 @@ class IP_Tracker(models.Model):
         ('reservado', 'Reservado'),
     )
     
-    address = models.CharField(max_length = 50)
-    vlan = models.CharField(max_length = 20)
+    address = models.GenericIPAddressField(unique=True)
+    vlan = models.CharField(max_length = 19)
     device = models.CharField(max_length = 30)
     status = models.CharField(max_length = 20, choices = STATUS_CHOICES)
     
