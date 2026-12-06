@@ -1,0 +1,55 @@
+name: CI
+
+on: 
+  push:
+    branches: [main]
+  pull_request:
+    
+jobs: 
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+            POSTGRES_DB: ip_tracker
+            POSTGRES_USER: admin
+            POSTGRES_PASSWORD: ci_password
+        
+        ports:
+          - 5432:5432
+        options: >-
+          --helth-cmd "pg_isready -U admin -d ip_tracker"
+          --helth-interval 5s 
+          --helth-timeout 5s
+          --helth-retries 10
+    
+    env:
+      DB_NAME: ip_tracker
+      DB_USER: admin
+      DB_PASSWORD: ci_password
+      DB_HOST: localhost
+      DB_PORT: "5432"
+      SECRET_KEY: chave-descartavel-so-para-ci
+      DEBUG: "False"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+
+       whith:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Testes
+        run: pytest -v
+        
+      
