@@ -1,0 +1,8 @@
+line-length = 120
+extend-exclude = ["venv", "*/migrations/*", "staticfiles"]
+
+[lint]
+select = ["E", "F", "I", "N", "EXE"]
+# Nomes do projeto, do app e das classes usam underline; renomear exigiria
+# mudar imports, settings e migracoes (o model tem tabela no banco).
+ignore = ["N999", "N801"]
