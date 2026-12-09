@@ -49,3 +49,32 @@ jobs:
 
       - name: Testes
         run: pytest -v
+
+  smoke:
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Criar .env a partir do exemplo
+        run: cp .env.example .env
+
+      - name: Subir a stack
+        run: docker compose up -d --build 
+
+      - name: Testar a API pelo Nginx
+        run: curl --fail --retry 15 --retry-delay 4 --retry-connrefused http://localhost/api/v1/ips/
+
+      - name: Mostar conteiners
+        if: always()
+        run: docker compose ps -a
+
+      - name: Logs em caso de falha
+        if: failure()
+        run: docker compose logs
+
+      - name: Derrubar a stack
+        if: always()
+        run: docker compose down -v
+
