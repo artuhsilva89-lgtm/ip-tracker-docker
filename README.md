@@ -1,3 +1,6 @@
+
+![CI](https://github.com/artuhsilva89-lgtm/ip-tracker-docker/actions/workflows/ci.yml/badge.svg)
+
 # IP Tracker API
 
 API para gestão de endereços IP e VLANs, com Django REST Framework e PostgreSQL,
